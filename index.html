@@ -2,14 +2,21 @@
 <html lang="ms">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#102b59"><title>Photobooth SEMSER</title>
+<meta name="theme-color" content="#102b59">
+<meta name="description" content="Photobooth Hari Anugerah Kecemerlangan SMK (LKTP) Kg. Sertik 2026.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Photobooth SEMSER">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Photobooth SEMSER</title>
 <style>
 :root{--navy:#102b59;--blue:#174c91;--gold:#e9c45a;--paper:#fff}
 *{box-sizing:border-box}body{margin:0;background:#eef2f8;color:#14233a;font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
 header{background:linear-gradient(135deg,var(--navy),#2262a7);color:white;text-align:center;padding:22px 16px 20px}header img{width:76px;height:76px;object-fit:contain;background:#fff;border-radius:50%;padding:5px}header h1{font-size:clamp(21px,4vw,32px);margin:8px 0 2px;letter-spacing:.03em}header p{margin:3px 0;color:#f8e7a5;font-weight:700;letter-spacing:.06em}
 main{max-width:900px;margin:20px auto;padding:0 14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,.85fr);gap:16px}.panel{background:white;border:1px solid #dce3ed;border-radius:16px;padding:16px;box-shadow:0 5px 20px #18345a0b}.panel h2{font-size:17px;margin:0 0 12px;color:var(--navy)}
  .preview{position:relative;width:100%;aspect-ratio:3/4;background:#17243a;border-radius:12px;overflow:hidden;border:1px solid #c5a34a;box-shadow:0 0 0 4px #102b59,0 0 0 6px #d8b85c}.preview.landscape{aspect-ratio:4/3}.preview video,.preview #galleryPreview{width:100%;height:100%;object-fit:cover;transform:scale(var(--zoom,1));}.preview #galleryPreview{position:absolute;inset:0;}.frame-overlay{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;z-index:5}.shade{position:absolute;inset:0;pointer-events:none;border:clamp(8px,2vw,18px) solid #102b59;box-shadow:inset 0 0 0 2px #f3d77b,inset 0 0 0 7px #fff,inset 0 0 0 10px #c5a34a}.top-label{position:absolute;top:0;left:0;right:0;text-align:center;background:linear-gradient(135deg,#081a3bfa,#174c91f2);color:white;padding:9px 8px 11px;font-weight:800;font-size:clamp(11px,2.4vw,17px);letter-spacing:.06em;border-bottom:3px solid #d8b85c;text-shadow:0 1px 2px #000}.top-label:before,.top-label:after{content:'✦';color:#f4d77b;margin:0 .45em}.bottom-label{position:absolute;bottom:0;left:0;right:0;text-align:center;background:linear-gradient(135deg,#081a3bf5,#174c91f5);color:white;padding:12px 8px 14px;font-size:clamp(10px,2.5vw,17px);font-weight:900;letter-spacing:.04em;border-top:3px solid #d8b85c;text-shadow:0 1px 2px #000}.bottom-label small{display:block;color:#f8e7a5;font-size:.78em;margin-top:5px;letter-spacing:.1em}.top-label img{display:block;width:clamp(24px,5vw,42px);height:clamp(24px,5vw,42px);object-fit:contain;background:#fff;border:2px solid #d8b85c;border-radius:50%;padding:2px;margin:0 auto 4px}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}.row label{font-size:14px;font-weight:650}.row select,.row input[type=range]{flex:1;min-width:110px}.row select{padding:9px;border:1px solid #cbd5e1;border-radius:8px;background:white}.buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.btn{border:0;border-radius:10px;padding:11px 14px;font-weight:750;cursor:pointer;background:#e7edf6;color:#15345d}.btn.primary{background:var(--blue);color:white}.btn.gold{background:var(--gold);color:#17243a}.btn:disabled{opacity:.45;cursor:not-allowed}.status{font-size:13px;color:#53647a;min-height:20px;margin-top:8px}.result{width:100%;display:block;border-radius:10px;margin-top:10px}.hide{display:none}.instructions{font-size:13px;color:#53647a;margin-top:12px}.footer{text-align:center;color:#5c6b7e;font-size:12px;padding:4px 16px 24px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}.row label{font-size:14px;font-weight:650}.row select,.row input[type=range]{flex:1;min-width:110px}.row select{padding:9px;border:1px solid #cbd5e1;border-radius:8px;background:white}.buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.btn{border:0;border-radius:10px;padding:11px 14px;font-weight:750;cursor:pointer;background:#e7edf6;color:#15345d}.btn.primary{background:var(--blue);color:white}.btn.gold{background:var(--gold);color:#17243a}.btn:disabled{opacity:.45;cursor:not-allowed}.status{font-size:13px;color:#53647a;min-height:20px;margin-top:8px}.result{width:100%;display:block;border-radius:10px;margin-top:10px}.hide{display:none}.instructions{font-size:13px;color:#53647a;margin-top:12px}.install-box{max-width:900px;margin:0 auto 18px;padding:0 14px}.install-inner{background:#fff;border:1px solid #dce3ed;border-radius:14px;padding:13px 16px;box-shadow:0 5px 20px #18345a0b}.install-inner h2{font-size:16px;color:var(--navy);margin:0 0 5px}.install-inner p{font-size:13px;color:#53647a;margin:4px 0}.install-inner button{margin-top:8px}.footer{text-align:center;color:#5c6b7e;font-size:12px;padding:4px 16px 24px}
 @media(max-width:700px){main{grid-template-columns:1fr}.panel{padding:13px}}
 </style></head><body>
 <header><img src="logo-sekolah.png" alt="Logo SMK (LKTP) Kg. Sertik"><h1>HARI ANUGERAH KECEMERLANGAN</h1><p>SMK (LKTP) KG. SERTIK</p><p>27 NOVEMBER 2026</p><p>PROUD TO BE SEMSERIAN</p></header>
@@ -20,7 +27,9 @@ main{max-width:900px;margin:20px auto;padding:0 14px;display:grid;grid-template-
 <div class="buttons"><button class="btn primary" id="start">Buka Kamera</button><button class="btn" id="chooseGallery">Pilih Gambar dari Galeri</button><input id="galleryInput" type="file" accept="image/*" hidden><button class="btn gold" id="capture" disabled>Ambil Gambar</button></div><div id="status" class="status">Tekan “Buka Kamera” dan benarkan akses kamera.</div>
 </section>
 <section class="panel"><h2>2. Gambar anda</h2><canvas id="resultCanvas" class="result hide"></canvas><div id="empty" class="instructions">Gambar yang diambil akan dipaparkan di sini. Anda boleh muat turun terus ke telefon.</div><div class="buttons"><button class="btn primary" id="download" disabled>Muat Turun Gambar</button><button class="btn" id="again" disabled>Ambil Semula</button></div><p class="instructions">Boleh gunakan kamera atau pilih gambar sedia ada daripada galeri telefon. Laraskan zum sebelum menekan Ambil Gambar.</p></section>
-</main><div class="footer">Dihasilkan untuk Hari Anugerah Kecemerlangan · SEMSER</div>
+</main>
+<section class="install-box"><div class="install-inner"><h2>Pasang Photobooth SEMSER</h2><p id="installHelp">Boleh dibuka tanpa internet selepas lawatan pertama dan pemasangan/cache selesai. iPhone: buka pautan melalui Safari, tekan Share kemudian Add to Home Screen.</p><button class="btn primary hide" id="installBtn">Install App</button><p id="offlineStatus" aria-live="polite">Menyediakan sokongan offline...</p></div></section>
+<div class="footer">Dihasilkan untuk Hari Anugerah Kecemerlangan · SEMSER</div>
 <script>
 const video=document.querySelector('#video'),galleryPreview=document.querySelector('#galleryPreview'),galleryInput=document.querySelector('#galleryInput'),chooseGallery=document.querySelector('#chooseGallery'),preview=document.querySelector('#preview'),statusEl=document.querySelector('#status'),start=document.querySelector('#start'),capture=document.querySelector('#capture'),orientation=document.querySelector('#orientation'),zoom=document.querySelector('#zoom'),canvas=document.querySelector('#resultCanvas'),ctx=canvas.getContext('2d'),download=document.querySelector('#download'),again=document.querySelector('#again'),empty=document.querySelector('#empty');let stream=null,selectedImage=null,selectedImageUrl=null;const frameImg=new Image();frameImg.src='photobooth-semser-frame.png';
 function say(t){statusEl.textContent=t}
@@ -34,5 +43,50 @@ const sw=selectedImage?selectedImage.naturalWidth:video.videoWidth,sh=selectedIm
 // Gabungkan bingkai PNG lutsinar di atas foto
 if(!frameImg.complete||!frameImg.naturalWidth){say('Bingkai sedang dimuatkan. Cuba sebentar lagi.');return;}ctx.drawImage(frameImg,0,0,W,H);
 canvas.classList.remove('hide');empty.classList.add('hide');download.disabled=false;again.disabled=false;say('Gambar siap! Tekan Muat Turun Gambar.');};
-download.onclick=()=>{const a=document.createElement('a');a.download='Photobooth-SEMSerian.png';a.href=canvas.toDataURL('image/png');a.click()};again.onclick=()=>{canvas.classList.add('hide');empty.classList.remove('hide');download.disabled=true;again.disabled=true;say('Pilih gambar daripada galeri atau buka kamera untuk mengambil gambar baharu.')};
+download.onclick=async()=>{
+  if(!canvas.width||!canvas.height){say('Sila ambil atau pilih gambar dahulu.');return;}
+  download.disabled=true;say('Sedang menyediakan gambar...');
+  try{
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+    if(!blob)throw new Error('Gagal menghasilkan fail gambar');
+    const file=new File([blob],'Photobooth-SEMSerian.png',{type:'image/png'});
+    // iPhone/iPad: gunakan helaian Share supaya pengguna boleh memilih Save Image.
+    if(navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){
+      await navigator.share({files:[file],title:'Photobooth SEMSER',text:'Proud To Be Semserian'});
+      say('Selesai. Jika menu perkongsian dipaparkan, pilih Save Image / Simpan Imej.');
+    }else{
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement('a');a.href=url;a.download='Photobooth-SEMSerian.png';a.target='_blank';a.rel='noopener';
+      document.body.appendChild(a);a.click();a.remove();
+      say('Jika gambar dibuka pada tab baharu, tekan lama pada gambar dan pilih Save to Photos / Simpan ke Foto.');
+      setTimeout(()=>URL.revokeObjectURL(url),60000);
+    }
+  }catch(e){
+    if(e&&e.name==='AbortError'){say('Perkongsian dibatalkan. Gambar masih tersedia di paparan.');}
+    else{
+      try{const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));const url=URL.createObjectURL(blob);window.open(url,'_blank','noopener');say('Gambar dibuka pada tab baharu. Tekan lama pada gambar dan pilih Save to Photos / Simpan ke Foto.');setTimeout(()=>URL.revokeObjectURL(url),60000);}
+      catch(err){say('Tidak berjaya menyimpan secara automatik. Cuba tangkap skrin atau buka laman menggunakan Safari.');}
+    }
+  }finally{download.disabled=false;}
+};again.onclick=()=>{canvas.classList.add('hide');empty.classList.remove('hide');download.disabled=true;again.disabled=true;say('Pilih gambar daripada galeri atau buka kamera untuk mengambil gambar baharu.')};
+
+// PWA: cache app shell and essential images for offline use after first online visit.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js')
+      .then(() => { document.querySelector('#offlineStatus').textContent = 'Sokongan offline sedia. Buka aplikasi sekali dengan internet supaya fail penting dicache.'; })
+      .catch(() => { document.querySelector('#offlineStatus').textContent = 'Sokongan offline tidak dapat diaktifkan pada pelayar ini.'; });
+  });
+}
+let deferredInstallPrompt = null;
+const installBtn = document.querySelector('#installBtn');
+window.addEventListener('beforeinstallprompt', (event) => {
+  event.preventDefault(); deferredInstallPrompt = event; installBtn.classList.remove('hide');
+});
+installBtn.addEventListener('click', async () => {
+  if (!deferredInstallPrompt) return;
+  deferredInstallPrompt.prompt(); await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt = null; installBtn.classList.add('hide');
+});
+window.addEventListener('appinstalled', () => { installBtn.classList.add('hide'); document.querySelector('#installHelp').textContent = 'Photobooth SEMSER telah dipasang pada peranti ini.'; });
 </script></body></html>
