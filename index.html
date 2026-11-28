@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b59"><title>Photobooth SEMSER</title>
+<style>
+:root{--navy:#102b59;--blue:#174c91;--gold:#e9c45a;--paper:#fff}
+*{box-sizing:border-box}body{margin:0;background:#eef2f8;color:#14233a;font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(135deg,var(--navy),#2262a7);color:white;text-align:center;padding:22px 16px 20px}header img{width:76px;height:76px;object-fit:contain;background:#fff;border-radius:50%;padding:5px}header h1{font-size:clamp(21px,4vw,32px);margin:8px 0 2px;letter-spacing:.03em}header p{margin:3px 0;color:#f8e7a5;font-weight:700;letter-spacing:.06em}
+main{max-width:900px;margin:20px auto;padding:0 14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,.85fr);gap:16px}.panel{background:white;border:1px solid #dce3ed;border-radius:16px;padding:16px;box-shadow:0 5px 20px #18345a0b}.panel h2{font-size:17px;margin:0 0 12px;color:var(--navy)}
+.preview{position:relative;width:100%;aspect-ratio:3/4;background:#17243a;border-radius:12px;overflow:hidden;border:3px solid var(--gold)}.preview.landscape{aspect-ratio:4/3}.preview video{width:100%;height:100%;object-fit:cover;transform:scale(var(--zoom,1));}.shade{position:absolute;inset:0;pointer-events:none;border:10px solid var(--gold);box-shadow:inset 0 0 0 3px #fff}.top-label{position:absolute;top:0;left:0;right:0;text-align:center;background:linear-gradient(#102b59ed,#102b59b8);color:white;padding:8px 6px 10px;font-weight:800;font-size:clamp(11px,2.4vw,17px);letter-spacing:.04em}.bottom-label{position:absolute;bottom:0;left:0;right:0;text-align:center;background:linear-gradient(#102b59b8,#102b59ed);color:white;padding:10px 6px;font-size:clamp(10px,2.5vw,17px);font-weight:800}.bottom-label small{display:block;color:#f8e7a5;font-size:.75em;margin-top:3px;letter-spacing:.06em}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}.row label{font-size:14px;font-weight:650}.row select,.row input[type=range]{flex:1;min-width:110px}.row select{padding:9px;border:1px solid #cbd5e1;border-radius:8px;background:white}.buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.btn{border:0;border-radius:10px;padding:11px 14px;font-weight:750;cursor:pointer;background:#e7edf6;color:#15345d}.btn.primary{background:var(--blue);color:white}.btn.gold{background:var(--gold);color:#17243a}.btn:disabled{opacity:.45;cursor:not-allowed}.status{font-size:13px;color:#53647a;min-height:20px;margin-top:8px}.result{width:100%;display:block;border-radius:10px;margin-top:10px}.hide{display:none}.instructions{font-size:13px;color:#53647a;margin-top:12px}.footer{text-align:center;color:#5c6b7e;font-size:12px;padding:4px 16px 24px}
+@media(max-width:700px){main{grid-template-columns:1fr}.panel{padding:13px}}
+</style></head><body>
+<header><img src="logo-sekolah.png" alt="Logo SMK (LKTP) Kg. Sertik"><h1>HARI ANUGERAH KECEMERLANGAN</h1><p>SMK (LKTP) KG. SERTIK</p><p>27 NOVEMBER 2026</p><p>PROUD TO BE SEMSERIAN</p></header>
+<main>
+<section class="panel"><h2>1. Kamera & bingkai</h2><div id="preview" class="preview"><video id="video" autoplay playsinline muted></video><div class="shade"></div><div class="top-label">HARI ANUGERAH KECEMERLANGAN<br>SMK (LKTP) KG. SERTIK</div><div class="bottom-label">27 NOVEMBER 2026<small>PROUD TO BE SEMSERIAN</small></div></div>
+<div class="row"><label for="orientation">Bingkai</label><select id="orientation"><option value="portrait">Potret (tegak)</option><option value="landscape">Landskap (melintang)</option></select></div>
+<div class="row"><label for="zoom">Zum</label><input id="zoom" type="range" min="1" max="2" step=".01" value="1"></div>
+<div class="buttons"><button class="btn primary" id="start">Buka Kamera</button><button class="btn gold" id="capture" disabled>Ambil Gambar</button></div><div id="status" class="status">Tekan “Buka Kamera” dan benarkan akses kamera.</div>
+</section>
+<section class="panel"><h2>2. Gambar anda</h2><canvas id="resultCanvas" class="result hide"></canvas><div id="empty" class="instructions">Gambar yang diambil akan dipaparkan di sini. Anda boleh muat turun terus ke telefon.</div><div class="buttons"><button class="btn primary" id="download" disabled>Muat Turun Gambar</button><button class="btn" id="again" disabled>Ambil Semula</button></div><p class="instructions">Tip: Gunakan kamera depan, pastikan pencahayaan terang dan pegang telefon secara stabil.</p></section>
+</main><div class="footer">Dihasilkan untuk Hari Anugerah Kecemerlangan · SEMSER</div>
+<script>
+const video=document.querySelector('#video'),preview=document.querySelector('#preview'),statusEl=document.querySelector('#status'),start=document.querySelector('#start'),capture=document.querySelector('#capture'),orientation=document.querySelector('#orientation'),zoom=document.querySelector('#zoom'),canvas=document.querySelector('#resultCanvas'),ctx=canvas.getContext('2d'),download=document.querySelector('#download'),again=document.querySelector('#again'),empty=document.querySelector('#empty');let stream=null;
+function say(t){statusEl.textContent=t}
+start.onclick=async()=>{try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});video.srcObject=stream;capture.disabled=false;say('Kamera aktif. Laraskan kedudukan dan tekan Ambil Gambar.');start.textContent='Kamera Aktif'}catch(e){say('Kamera tidak dapat dibuka. Pastikan laman dibuka melalui HTTPS dan benarkan akses kamera.')}};
+orientation.onchange=()=>preview.classList.toggle('landscape',orientation.value==='landscape');zoom.oninput=()=>video.style.setProperty('--zoom',zoom.value);
+capture.onclick=()=>{if(!video.videoWidth)return;const landscape=orientation.value==='landscape';canvas.width=landscape?1200:900;canvas.height=landscape?900:1200;const W=canvas.width,H=canvas.height;ctx.fillStyle='#102b59';ctx.fillRect(0,0,W,H);
+// Fit/crop camera image to canvas with zoom
+const scale=Math.max(W/video.videoWidth,H/video.videoHeight)*Number(zoom.value),dw=video.videoWidth*scale,dh=video.videoHeight*scale;ctx.save();ctx.translate(W/2,H/2);ctx.scale(-1,1);ctx.drawImage(video,-dw/2,-dh/2,dw,dh);ctx.restore();
+// Elegant school-event frame
+const b=Math.round(W*.025);ctx.strokeStyle='#e9c45a';ctx.lineWidth=b;ctx.strokeRect(b/2,b/2,W-b,H-b);ctx.strokeStyle='#ffffff';ctx.lineWidth=Math.max(3,b*.25);ctx.strokeRect(b*1.5,b*1.5,W-b*3,H-b*3);
+const bandH=Math.round(H*.18);const grad=ctx.createLinearGradient(0,0,0,bandH);grad.addColorStop(0,'rgba(16,43,89,.96)');grad.addColorStop(1,'rgba(16,43,89,.78)');ctx.fillStyle=grad;ctx.fillRect(0,0,W,bandH);ctx.fillRect(0,H-bandH,W,bandH);
+ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font=`bold ${Math.round(W*.035)}px system-ui`;ctx.fillText('HARI ANUGERAH KECEMERLANGAN',W/2,bandH*.36);ctx.font=`bold ${Math.round(W*.032)}px system-ui`;ctx.fillText('SMK (LKTP) KG. SERTIK',W/2,bandH*.61);ctx.fillStyle='#f8e7a5';ctx.font=`bold ${Math.round(W*.035)}px system-ui`;ctx.fillText('27 NOVEMBER 2026',W/2,H-bandH*.57);ctx.font=`bold ${Math.round(W*.045)}px system-ui`;ctx.fillText('PROUD TO BE SEMSERIAN',W/2,H-bandH*.25);
+canvas.classList.remove('hide');empty.classList.add('hide');download.disabled=false;again.disabled=false;say('Gambar siap! Tekan Muat Turun Gambar.');};
+download.onclick=()=>{const a=document.createElement('a');a.download='Photobooth-SEMSerian.png';a.href=canvas.toDataURL('image/png');a.click()};again.onclick=()=>{canvas.classList.add('hide');empty.classList.remove('hide');download.disabled=true;again.disabled=true;say('Laraskan kamera dan ambil gambar semula.')};
+</script></body></html>
